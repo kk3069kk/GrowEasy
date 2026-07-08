@@ -6,10 +6,6 @@
   color-scheme: light;
 }
 
-.dark {
-  color-scheme: dark;
-}
-
 html,
 body {
   padding: 0;
@@ -17,17 +13,27 @@ body {
 }
 
 body {
-  @apply bg-slate-50 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-100;
+  @apply bg-canvas text-body font-body antialiased selection:bg-primary selection:text-on-primary;
 }
 
-/* Thin, themed scrollbars for the data tables. */
+/* Thin scrollbars for data tables */
 .table-scroll::-webkit-scrollbar {
-  height: 10px;
-  width: 10px;
+  height: 8px;
+  width: 8px;
 }
 .table-scroll::-webkit-scrollbar-thumb {
-  @apply rounded-full bg-slate-300 dark:bg-slate-700;
+  @apply rounded-pill bg-hairline-strong;
 }
 .table-scroll::-webkit-scrollbar-track {
   @apply bg-transparent;
+}
+
+/* Atmospheric Gradient Orb */
+.atmospheric-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
 }

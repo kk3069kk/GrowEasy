@@ -8,26 +8,26 @@ export function PreviewTable({ preview }: { preview: CsvPreview }) {
   const { headers, rows, totalRows } = preview;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-slate-800">
-        <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+    <div className="overflow-hidden rounded-xl border border-hairline bg-surface-card shadow-soft">
+      <div className="flex items-center justify-between border-b border-hairline px-lg py-md bg-canvas-soft">
+        <p className="text-body-strong text-ink">
           Preview
         </p>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-body-sm text-muted">
           Showing {rows.length} of {totalRows} row{totalRows === 1 ? '' : 's'} · {headers.length} columns
         </p>
       </div>
-      <div className="table-scroll max-h-[420px] overflow-auto">
-        <table className="w-full border-collapse text-sm">
+      <div className="table-scroll max-h-[500px] overflow-auto">
+        <table className="w-full border-collapse text-body-sm">
           <thead className="sticky top-0 z-10">
             <tr>
-              <th className="sticky left-0 z-20 border-b border-slate-200 bg-slate-50 px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+              <th className="sticky left-0 z-20 border-b border-hairline bg-canvas-soft px-lg py-sm text-left text-caption-uppercase text-muted">
                 #
               </th>
               {headers.map((header) => (
                 <th
                   key={header}
-                  className="whitespace-nowrap border-b border-slate-200 bg-slate-50 px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
+                  className="whitespace-nowrap border-b border-hairline bg-canvas-soft px-lg py-sm text-left text-caption-uppercase text-muted"
                 >
                   {header}
                 </th>
@@ -38,18 +38,18 @@ export function PreviewTable({ preview }: { preview: CsvPreview }) {
             {rows.map((row, index) => (
               <tr
                 key={index}
-                className="odd:bg-white even:bg-slate-50/60 dark:odd:bg-slate-900 dark:even:bg-slate-800/40"
+                className="bg-surface-card transition-colors hover:bg-canvas-soft"
               >
-                <td className="sticky left-0 z-10 border-b border-slate-100 bg-inherit px-3 py-2 text-slate-400 dark:border-slate-800">
+                <td className="sticky left-0 z-10 border-b border-hairline bg-inherit px-lg py-sm text-muted">
                   {index + 1}
                 </td>
                 {headers.map((header) => (
                   <td
                     key={header}
-                    className="max-w-xs truncate border-b border-slate-100 px-3 py-2 text-slate-700 dark:border-slate-800 dark:text-slate-200"
+                    className="truncate border-b border-hairline px-lg py-sm text-ink max-w-[400px]"
                     title={row[header] ?? ''}
                   >
-                    {row[header] || <span className="text-slate-300 dark:text-slate-600">—</span>}
+                    {row[header] || <span className="text-muted-soft">—</span>}
                   </td>
                 ))}
               </tr>

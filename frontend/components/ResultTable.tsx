@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import { CRM_FIELDS, type CrmRecord } from '@/lib/types';
 import { StatusBadge } from './StatusBadge';
 
-const ROW_HEIGHT = 44; // px, must match the rendered row height
+const ROW_HEIGHT = 56; // px, updated for more spacious UI
 const OVERSCAN = 6;
 const VIRTUALIZE_THRESHOLD = 100;
 
@@ -17,7 +17,7 @@ const VIRTUALIZE_THRESHOLD = 100;
 export function ResultTable({ records }: { records: CrmRecord[] }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [scrollTop, setScrollTop] = useState(0);
-  const [viewportHeight, setViewportHeight] = useState(420);
+  const [viewportHeight, setViewportHeight] = useState(500);
 
   const virtualize = records.length > VIRTUALIZE_THRESHOLD;
 
@@ -39,12 +39,12 @@ export function ResultTable({ records }: { records: CrmRecord[] }) {
   const visibleRows = records.slice(startIndex, endIndex);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-slate-800">
-        <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+    <div className="overflow-hidden rounded-xl border border-hairline bg-surface-card shadow-soft mt-xl">
+      <div className="flex items-center justify-between border-b border-hairline px-lg py-md bg-canvas-soft">
+        <p className="text-body-strong text-ink">
           Parsed CRM records
         </p>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-body-sm text-muted">
           {records.length} record{records.length === 1 ? '' : 's'}
           {virtualize && ' · virtualized'}
         </p>
@@ -55,15 +55,15 @@ export function ResultTable({ records }: { records: CrmRecord[] }) {
           setScrollTop(e.currentTarget.scrollTop);
           setViewportHeight(e.currentTarget.clientHeight);
         }}
-        className="table-scroll max-h-[480px] overflow-auto"
+        className="table-scroll max-h-[600px] overflow-auto"
       >
-        <table className="w-full border-collapse text-sm">
+        <table className="w-full border-collapse text-body-sm">
           <thead className="sticky top-0 z-10">
             <tr>
               {CRM_FIELDS.map((field) => (
                 <th
                   key={field}
-                  className="whitespace-nowrap border-b border-slate-200 bg-slate-50 px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
+                  className="whitespace-nowrap border-b border-hairline bg-canvas-soft px-lg py-sm text-left text-caption-uppercase text-muted"
                 >
                   {field}
                 </th>
@@ -80,12 +80,12 @@ export function ResultTable({ records }: { records: CrmRecord[] }) {
               <tr
                 key={startIndex + index}
                 style={{ height: ROW_HEIGHT }}
-                className="odd:bg-white even:bg-slate-50/60 dark:odd:bg-slate-900 dark:even:bg-slate-800/40"
+                className="bg-surface-card transition-colors hover:bg-canvas-soft"
               >
                 {CRM_FIELDS.map((field) => (
                   <td
                     key={field}
-                    className="max-w-[220px] truncate border-b border-slate-100 px-3 py-2 text-slate-700 dark:border-slate-800 dark:text-slate-200"
+                    className="truncate border-b border-hairline px-lg py-sm text-ink max-w-[400px]"
                     title={record[field]}
                   >
                     {field === 'crm_status' ? (
@@ -93,7 +93,7 @@ export function ResultTable({ records }: { records: CrmRecord[] }) {
                     ) : record[field] ? (
                       record[field]
                     ) : (
-                      <span className="text-slate-300 dark:text-slate-600">—</span>
+                      <span className="text-muted-soft">—</span>
                     )}
                   </td>
                 ))}

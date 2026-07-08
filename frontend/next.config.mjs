@@ -2,6 +2,11 @@
 const nextConfig = {
   reactStrictMode: true,
   output: 'standalone',
+  experimental: {
+    turbopack: {
+      root: '.',
+    },
+  },
 };
 
 export default nextConfig;

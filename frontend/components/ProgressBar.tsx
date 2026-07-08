@@ -9,26 +9,26 @@ export function ProgressBar({ value, label }: ProgressBarProps) {
   return (
     <div className="w-full">
       {label && (
-        <div className="mb-2 flex items-center justify-between text-sm">
-          <span className="font-medium text-slate-700 dark:text-slate-200">{label}</span>
+        <div className="mb-2 flex items-center justify-between text-body-sm">
+          <span className="font-body text-ink">{label}</span>
           {!indeterminate && (
-            <span className="tabular-nums text-slate-500 dark:text-slate-400">
+            <span className="tabular-nums text-muted">
               {Math.round(value)}%
             </span>
           )}
         </div>
       )}
-      <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+      <div className="h-1 w-full overflow-hidden rounded-pill bg-canvas-soft border border-hairline-strong">
         {indeterminate ? (
-          <div className="h-full w-1/3 animate-[indeterminate_1.2s_ease-in-out_infinite] rounded-full bg-brand-500" />
+          <div className="h-full w-1/3 animate-[indeterminate_1.2s_ease-in-out_infinite] rounded-pill bg-ink" />
         ) : (
           <div
-            className="h-full rounded-full bg-brand-500 transition-[width] duration-300"
+            className="h-full rounded-pill bg-ink transition-[width] duration-300"
             style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
           />
         )}
       </div>
-      <style>{`@keyframes indeterminate{0%{transform:translateX(-100%)}100%{transform:translateX(400%)}}`}</style>
+      <style>{`@keyframes indeterminate{0%{transform:translateX(-100%) translateY(0)}100%{transform:translateX(400%) translateY(0)}}`}</style>
     </div>
   );
 }

@@ -5,31 +5,31 @@ export function SkippedTable({ skipped }: { skipped: SkippedRecord[] }) {
   if (skipped.length === 0) return null;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-amber-200 bg-amber-50/50 shadow-sm dark:border-amber-500/20 dark:bg-amber-500/5">
-      <div className="border-b border-amber-200/60 px-4 py-3 dark:border-amber-500/20">
-        <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">
+    <div className="overflow-hidden rounded-xl border border-hairline bg-surface-card shadow-soft mt-xl">
+      <div className="border-b border-hairline px-base py-sm bg-canvas-soft">
+        <p className="text-body-strong text-semantic-error">
           Skipped records ({skipped.length})
         </p>
       </div>
       <div className="table-scroll max-h-[280px] overflow-auto">
-        <table className="w-full border-collapse text-sm">
-          <thead className="sticky top-0">
+        <table className="w-full border-collapse text-body-sm">
+          <thead className="sticky top-0 z-10">
             <tr>
-              <th className="border-b border-amber-200/60 bg-amber-50 px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300">
+              <th className="border-b border-hairline bg-canvas-soft px-sm py-sm text-left text-caption-uppercase text-muted">
                 Row
               </th>
-              <th className="border-b border-amber-200/60 bg-amber-50 px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300">
+              <th className="border-b border-hairline bg-canvas-soft px-sm py-sm text-left text-caption-uppercase text-muted">
                 Reason
               </th>
             </tr>
           </thead>
           <tbody>
             {skipped.map((item) => (
-              <tr key={item.row}>
-                <td className="border-b border-amber-100 px-3 py-2 text-amber-800 dark:border-amber-500/10 dark:text-amber-200">
+              <tr key={item.row} className="bg-surface-card transition-colors hover:bg-canvas-soft">
+                <td className="border-b border-hairline px-sm py-xs text-ink">
                   {item.row}
                 </td>
-                <td className="border-b border-amber-100 px-3 py-2 text-amber-700 dark:border-amber-500/10 dark:text-amber-200/80">
+                <td className="border-b border-hairline px-sm py-xs text-semantic-error">
                   {item.reason}
                 </td>
               </tr>
