@@ -15,7 +15,7 @@ const ebGaramond = EB_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: 'ElevenLabs Style · AI CSV Importer',
+  title: 'GrowEasy · AI CSV Importer',
   description: 'Upload any CSV and let AI map it into GrowEasy CRM format.',
 };
 
