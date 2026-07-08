@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./backend
+    container_name: groweasy-backend
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - CORS_ORIGIN=http://localhost:3000
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
+      - AI_BATCH_SIZE=${AI_BATCH_SIZE:-25}
+      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-5}
+      - AI_MAX_RETRIES=${AI_MAX_RETRIES:-3}
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: groweasy-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:4000
+    depends_on:
+      - backend
+    restart: unless-stopped
